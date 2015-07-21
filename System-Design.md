@@ -8,4 +8,4 @@ Players will send game plays as messages directly to the Master,
 the Master will store the game state in the Data Store and
 the Data Store will notify the Players of changes to the game state.
 
-![System Design](../risk_system_design.png)
+![System Design](https://raw.githubusercontent.com/wiki/bensmith87/risk/risk_system_design.png)
