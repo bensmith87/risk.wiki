@@ -1,0 +1,1 @@
+The system must play the game Risk according to the official rules.
