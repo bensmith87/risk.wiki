@@ -1,3 +1,8 @@
-1. The system shall allow 2 to 6 people to play the game.
-1. The system must ensure that the game is played according to the official rules.
-1. The system shall allow people to play via the internet.
+```gherkin
+Feature: Risk
+
+  Scenario: Start game
+    Given the system is in the 'WAITING_FOR_PLAYERS' state
+    When all players have joined the game
+    Then the system moves into the 'GAME_SETUP' state
+```
