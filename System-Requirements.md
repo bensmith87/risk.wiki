@@ -1,10 +1,14 @@
 ```gherkin
-Feature: Risk
+Feature: Start Game
 
-  Scenario: Start game
+  Scenario: Waiting for players
     Given the system is in the 'LOBBY' state
     When all players have joined the game
     Then the system moves into the 'DISTRIBUTE_TERRITORIES' state
+```
+
+```gherkin
+Feature: Setup
 
   Scenario: Distribute territories
     When the system enters the 'DISTRIBUTE_TERRITORIES' state
@@ -25,6 +29,10 @@ Feature: Risk
     When the system enters the 'SELECT_STARTING_PLAYER' state
     Then the system selects a random player to be the current player
     And the system moves into the 'PLACING_ARMIES' state
+```
+
+```gherkin
+Feature: Trading
 
   Scenario: Trading
     Given the system is in the 'TRADING' state
