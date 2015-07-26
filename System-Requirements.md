@@ -1,7 +1,7 @@
 ```gherkin
-Feature: Start Game
+Feature: Lobby
 
-  Scenario: Waiting for players
+  Scenario: Wait for players
     Given the system is in the 'LOBBY' state
     When all players have joined the game
     Then the system moves into the 'DISTRIBUTE_TERRITORIES' state
@@ -32,11 +32,19 @@ Feature: Setup
 ```
 
 ```gherkin
-Feature: Trading
+Feature: Game play
 
   Scenario: Trading
     Given the system is in the 'TRADING' state
     And the current player has cards to trade
     When the current player trades a card
     Then the system allocates the armies from the traded card
+
+  Scenario: Placing armies
+
+  Scenario: Attacking
+
+  Scenario: Fortifying
+
+  Scenario: Winning
 ```
