@@ -4,11 +4,16 @@ Feature: Lobby
   Scenario: Wait for players
     Given the system is in the 'LOBBY' state
     When all players have joined the game
-    Then the system moves into the 'DISTRIBUTE_TERRITORIES' state
+    Then the system moves into the 'SHUFFLE_CARDS' state
 ```
 
 ```gherkin
 Feature: Setup
+
+  Scenario: Shuffle cards
+    When the system enters the 'SHUFFLE_CARDS' state
+    Then the system shuffles the 79 cards
+    And the system moves into the 'DISTRIBUTE_TERRITORIES' state
 
   Scenario: Distribute territories
     When the system enters the 'DISTRIBUTE_TERRITORIES' state
@@ -39,12 +44,29 @@ Feature: Game play
     And the current player has cards to trade
     When the current player trades a card
     Then the system allocates the armies from the traded card
+    And the system moves to the 'PLACING_ARMIES' state
 
   Scenario: Placing armies
+    Given the system is in the 'PLACING_ARMIES' state
+
+    And the system moves to the 'ATTACKING' state
 
   Scenario: Attacking
+    Given the system is in the 'ATTACKING' state
 
-  Scenario: Fortifying
+    And the system moves to the 'FORTIFYING' state
 
   Scenario: Winning
+    Given the system is in the 'ATTACKING' state
+    When all enemies are dead
+    Then the system moves to the 'GAME_OVER' state
+
+  Scenario: Fortifying
+    Given the system is in the 'FORTIFYING' state
+
+    Then the system sets the current player to the next player
+    And the system moves to the 'TRADING' state
+
+  Scenario: Game over
+    Given the system is in the 'GAME_OVER' state
 ```
