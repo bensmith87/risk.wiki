@@ -1,7 +1,18 @@
 ```gherkin
 Feature: Lobby
 
-  Scenario: Wait for players
+  Scenario: Not enough players
+    Given the system is in the 'LOBBY' state
+    And <players> players have joined the game
+    When all players are ready to start
+    Then the system is in the 'LOBBY' state
+
+      Examples:
+        | players |
+        |  1      |
+        |  2      |
+
+  Scenario: Start the game with <players> players
     Given the system is in the 'LOBBY' state
     And <players> players have joined the game
     When all players are ready to start
@@ -13,6 +24,12 @@ Feature: Lobby
         |  4      |
         |  5      |
         |  6      |
+
+  Scenario: Deny access to the lobby once it's full
+    Given the system is in the 'LOBBY' state
+    And 6 players have joined the game
+    When another player tries to join the game
+    Then the system does not let them join
 ```
 
 ```gherkin
