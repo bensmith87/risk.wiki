@@ -96,7 +96,7 @@ Feature: Setup
 Feature: Getting armies
 
   Scenario: Drafting
-    Given the system is in the 'TRADING' state
+    When the system enters the 'TRADING' state
 
   Scenario: Trading
     Given the system is in the 'TRADING' state
