@@ -3,8 +3,16 @@ Feature: Lobby
 
   Scenario: Wait for players
     Given the system is in the 'LOBBY' state
-    When all players have joined the game
+    Given <players> players have joined the game
+    When all players are ready to start
     Then the system moves into the 'SHUFFLE_CARDS' state
+
+      Examples:
+        | players |
+        |  3      |
+        |  4      |
+        |  5      |
+        |  6      |
 ```
 
 ```gherkin
