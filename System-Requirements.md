@@ -12,18 +12,70 @@ Feature: Setup
 
   Scenario: Shuffle cards
     When the system enters the 'SHUFFLE_CARDS' state
-    Then the system shuffles the 72 cards
-    And the system moves into the 'ALLOCATE_ARMIES' state
+    Then the system shuffles the 44 cards
+    And the deck contains one of each of the following cards
+      | Afghanistan           | Infantry  |
+      | Alaska                | Infantry  |
+      | Alberta               | Infantry  |
+      | Argentina             | Infantry  |
+      | Brazil                | Artillery | 
+      | Central America       | Calvary   |
+      | China                 | Calvary   | 
+      | Congo                 | Calvary   | 
+      | East Africa           | Artillery | 
+      | Eastern Australia     | Infantry  | 
+      | Eastern United States | Artillery | 
+      | Egypt                 | Infantry  | 
+      | Great Britain         | Calvary   | 
+      | Greenland             | Calvary   | 
+      | Iceland               | Infantry  | 
+      | India                 | Infantry  | 
+      | Indonesia             | Calvary   | 
+      | Irkutsk               | Infantry  | 
+      | Japan                 | Infantry  | 
+      | Kamchatka             | Calvary   | 
+      | Madagascar            | Infantry  | 
+      | Middle East           | Artillery | 
+      | Mongolia              | Artillery | 
+      | New Guinea            | Calvary   | 
+      | North Africa          | Infantry  | 
+      | Northern Europe       | Calvary   | 
+      | Northwest Territories | Artillery | 
+      | Ontario               | Calvary   | 
+      | Peru                  | Calvary   | 
+      | Quebec                | Artillery | 
+      | Scandinavia           | Artillery | 
+      | Siam                  | Artillery | 
+      | Siberia               | Artillery | 
+      | South Africa          | Artillery | 
+      | Southern Europe       | Calvary   | 
+      | Ukraine               | Artillery | 
+      | Ural                  | Calvary   | 
+      | Venezuela             | Artillery | 
+      | Western Australia     | Artillery | 
+      | Western Europe        | Infantry  | 
+      | Western United States | Infantry  | 
+      | Yakutsk               | Calvary   | 
+    And the deck contains two wild cards
+    And the system moves into the 'ALLOCATE_INFANTRY' state
 
-  Scenario: Allocate armies
-    When the system enters the 'ALLOCATE_ARMIES' state
-    Then the system allocates armies to each player
+  Scenario: Allocate infantry
+    Given there are <players> players
+    When the system enters the 'ALLOCATE_INFANTRY' state
+    Then the system allocates <infantry> infantry to each player
     And the system moves into the 'DISTRIBUTE_TERRITORIES' state
+
+    Examples:
+      | players | infantry |
+      |  3      |  35      |
+      |  4      |  30      |
+      |  5      |  25      |
+      |  6      |  20      |
 
   Scenario: Distribute territories
     When the system enters the 'DISTRIBUTE_TERRITORIES' state
     Then the system randomly allocates all the territories to the players
-    And the system places one army on each territory from the player that owns the territory
+    And the system places one infantry on each territory from the player that owns the territory
     And the system moves into the 'SELECT_STARTING_PLAYER' state
 
   Scenario: Select starting player
@@ -57,12 +109,11 @@ Feature: Attacking
 
   Scenario: Loosing a battle
     Given the system is in the 'ATTACKING' state
-
-    And the system moves to the 'FORTIFYING' state
+    Then the system moves to the 'FORTIFYING' state
 
   Scenario: Winning a battle
     Given the system is in the 'ATTACKING' state
-
+    Then the system gives the current player a card
     And the system moves to the 'FORTIFYING' state
 
   Scenario: Winning the game
