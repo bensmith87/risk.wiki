@@ -93,13 +93,16 @@ Feature: Setup
 ```
 
 ```gherkin
-Feature: Trading
+Feature: Getting armies
+
+  Scenario: Drafting
+    Given the system is in the 'TRADING' state
 
   Scenario: Trading
     Given the system is in the 'TRADING' state
-    And the current player has cards to trade
-    When the current player trades a card
-    Then the system allocates the armies from the traded card
+    And the current player has at least 3 cards of the same rank
+    When the current player trades a set of 3 cards
+    Then the system allocates the armies from the traded cards
     And the system moves to the 'PLACING_ARMIES' state
 ```
 
