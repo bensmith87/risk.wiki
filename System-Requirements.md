@@ -113,13 +113,15 @@ Feature: Setup
 Feature: Getting armies
 
   Scenario: Drafting
-    Given the current player owns all regions in <continent>
-    And the current player owns <territories> territories
+    Given the current player owns <territories> territories
     When the system enters the 'TRADING' state
-    Then the current player gets <bonus> + min(floor(<territories> / 3), 3) infantry
+    Then the current player gets <continent_bonus> + min(floor(<territories> / 3, 3)) infantry
+      | continent     | territories | continent_bonus |
+      | North America | Alaska, Alberta, Central America, Eastern United States, Greenland, Northwest, Territory, Ontario, Quebec, Western United States | 5 |
 
       Examples:
-        | continent | territories | bonus |
+        | territories     | continent_bonus |
+        | Alaska, Alberta | 0               |
 
   Scenario: Trading
     Given the system is in the 'TRADING' state
