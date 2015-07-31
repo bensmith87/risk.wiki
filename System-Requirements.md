@@ -113,7 +113,13 @@ Feature: Setup
 Feature: Getting armies
 
   Scenario: Drafting
+    Given the current player owns all regions in <continent>
+    And the current player owns <territories> territories
     When the system enters the 'TRADING' state
+    Then the current player gets <bonus> + min(floor(<territories> / 3), 3) infantry
+
+      Examples:
+        | continent | territories | bonus |
 
   Scenario: Trading
     Given the system is in the 'TRADING' state
