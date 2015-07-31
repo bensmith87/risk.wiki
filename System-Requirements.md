@@ -121,8 +121,8 @@ Feature: Getting armies
         | continent      | continent_bonus |
         |  Asia	         |  7              |
         |  North America |  5              |
-        |  Europe	 |  5              |
-        |  Africa	 |  3              |
+        |  Europe        |  5              |
+        |  Africa        |  3              |
         |  Australia	 |  2              |
         |  South America |  2              |
 
