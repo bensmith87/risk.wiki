@@ -7,7 +7,7 @@ Feature: Lobby
     When all players are ready to start
     Then the system is in the 'LOBBY' state
 
-  Scenario: Start the game with <players> players
+  Scenario: Start the game with 2 players
     Given the system is in the 'LOBBY' state
     And more than 2 players have joined the game
     When all players are ready to start
@@ -27,48 +27,49 @@ Feature: Setup
     When the system enters the 'SHUFFLE_CARDS' state
     Then the system shuffles the 44 cards
     And the deck contains one of each of the following cards:
-      | Afghanistan           | Infantry  |
-      | Alaska                | Infantry  |
-      | Alberta               | Infantry  |
-      | Argentina             | Infantry  |
-      | Brazil                | Artillery | 
-      | Central America       | Calvary   |
-      | China                 | Calvary   | 
-      | Congo                 | Calvary   | 
-      | East Africa           | Artillery | 
-      | Eastern Australia     | Infantry  | 
-      | Eastern United States | Artillery | 
-      | Egypt                 | Infantry  | 
-      | Great Britain         | Calvary   | 
-      | Greenland             | Calvary   | 
-      | Iceland               | Infantry  | 
-      | India                 | Infantry  | 
-      | Indonesia             | Calvary   | 
-      | Irkutsk               | Infantry  | 
-      | Japan                 | Infantry  | 
-      | Kamchatka             | Calvary   | 
-      | Madagascar            | Infantry  | 
-      | Middle East           | Artillery | 
-      | Mongolia              | Artillery | 
-      | New Guinea            | Calvary   | 
-      | North Africa          | Infantry  | 
-      | Northern Europe       | Calvary   | 
-      | Northwest Territories | Artillery | 
-      | Ontario               | Calvary   | 
-      | Peru                  | Calvary   | 
-      | Quebec                | Artillery | 
-      | Scandinavia           | Artillery | 
-      | Siam                  | Artillery | 
-      | Siberia               | Artillery | 
-      | South Africa          | Artillery | 
-      | Southern Europe       | Calvary   | 
-      | Ukraine               | Artillery | 
-      | Ural                  | Calvary   | 
-      | Venezuela             | Artillery | 
-      | Western Australia     | Artillery | 
-      | Western Europe        | Infantry  | 
-      | Western United States | Infantry  | 
-      | Yakutsk               | Calvary   | 
+      | territory              | rank      |
+      |  Afghanistan           |  Infantry  |
+      |  Alaska                |  Infantry  |
+      |  Alberta               |  Infantry  |
+      |  Argentina             |  Infantry  |
+      |  Brazil                |  Artillery | 
+      |  Central America       |  Calvary   |
+      |  China                 |  Calvary   | 
+      |  Congo                 |  Calvary   | 
+      |  East Africa           |  Artillery | 
+      |  Eastern Australia     |  Infantry  | 
+      |  Eastern United States |  Artillery | 
+      |  Egypt                 |  Infantry  | 
+      |  Great Britain         |  Calvary   | 
+      |  Greenland             |  Calvary   | 
+      |  Iceland               |  Infantry  | 
+      |  India                 |  Infantry  | 
+      |  Indonesia             |  Calvary   | 
+      |  Irkutsk               |  Infantry  | 
+      |  Japan                 |  Infantry  | 
+      |  Kamchatka             |  Calvary   | 
+      |  Madagascar            |  Infantry  | 
+      |  Middle East           |  Artillery | 
+      |  Mongolia              |  Artillery | 
+      |  New Guinea            |  Calvary   | 
+      |  North Africa          |  Infantry  | 
+      |  Northern Europe       |  Calvary   | 
+      |  Northwest Territories |  Artillery | 
+      |  Ontario               |  Calvary   | 
+      |  Peru                  |  Calvary   | 
+      |  Quebec                |  Artillery | 
+      |  Scandinavia           |  Artillery | 
+      |  Siam                  |  Artillery | 
+      |  Siberia               |  Artillery | 
+      |  South Africa          |  Artillery | 
+      |  Southern Europe       |  Calvary   | 
+      |  Ukraine               |  Artillery | 
+      |  Ural                  |  Calvary   | 
+      |  Venezuela             |  Artillery | 
+      |  Western Australia     |  Artillery | 
+      |  Western Europe        |  Infantry  | 
+      |  Western United States |  Infantry  | 
+      |  Yakutsk               |  Calvary   | 
     And the deck contains two wild cards
     And the system moves into the 'ALLOCATE_INFANTRY' state
 
@@ -102,17 +103,22 @@ Feature: Getting armies
 
   Scenario: Drafting
     Given the current player owns all the territories in <continents_owned> and <extra_territories>
-      | continent     | territories |
-      | North America | Alaska, Alberta, Central America, Eastern United States, Greenland, Northwest, Territory, Ontario, Quebec, Western United States |
+      | continent      | territories                                                                                                                       |
+      |  North America |  Alaska, Alberta, Central America, Eastern United States, Greenland, Northwest, Territory, Ontario, Quebec, Western United States |
+      |  South America |  Argentina, Brazil, Peru, Venezuela                                                                                               |
+      |  Europe        |  Great Britain, Iceland, Northern Europe, Scandinavia, Southern Europe, Ukraine, Western Europe                                   |
+      |  Africa        |  Congo, East Africa, Egypt, Madagascar, North Africa, South Africa                                                                |
+      |  Asia          |  Afghanistan, China, India, Irkutsk, Japan, Kamchatka, Middle East, Mongolia, Siam, Siberia, Ural, Yakutsk                        |
+      |  Australia     |  Eastern Australia, Indonesia, New Guinea, Western Australia                                                                      |
     When the system enters the 'TRADING' state
     Then the current player gets min(floor(number_of_territories_owned / 3), 3) + continent_bonus = <armies> armies
         | continent      | continent_bonus |
-        |  Asia	         |  7              |
         |  North America |  5              |
+        |  South America |  2              |
         |  Europe        |  5              |
         |  Africa        |  3              |
+        |  Asia	         |  7              |
         |  Australia	 |  2              |
-        |  South America |  2              |
 
       Examples:
         | continents_owned | extra_territories     | armies |
