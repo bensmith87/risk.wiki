@@ -3,27 +3,15 @@ Feature: Lobby
 
   Scenario: Not enough players
     Given the system is in the 'LOBBY' state
-    And <players> players have joined the game
+    And less than 3 players have joined the game
     When all players are ready to start
     Then the system is in the 'LOBBY' state
 
-      Examples:
-        | players |
-        |  1      |
-        |  2      |
-
   Scenario: Start the game with <players> players
     Given the system is in the 'LOBBY' state
-    And <players> players have joined the game
+    And more than 2 players have joined the game
     When all players are ready to start
     Then the system moves into the 'SHUFFLE_CARDS' state
-
-      Examples:
-        | players |
-        |  3      |
-        |  4      |
-        |  5      |
-        |  6      |
 
   Scenario: Deny access to the lobby once it's full
     Given the system is in the 'LOBBY' state
@@ -38,7 +26,7 @@ Feature: Setup
   Scenario: Shuffle cards
     When the system enters the 'SHUFFLE_CARDS' state
     Then the system shuffles the 44 cards
-    And the deck contains one of each of the following cards
+    And the deck contains one of each of the following cards:
       | Afghanistan           | Infantry  |
       | Alaska                | Infantry  |
       | Alberta               | Infantry  |
