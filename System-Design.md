@@ -11,12 +11,20 @@ the Data Store will notify the Players of changes to the game state.
 ![System Design](https://raw.githubusercontent.com/wiki/bensmith87/risk/risk_system_design.png)
 
 # Start Lobby
+When the system starts cold the Master will initiate into the Lobby.
 ```plantuml
 Master -> "Data Store" : writeGameState(LOBBY)
 ```
 ![Start Lobby](http://www.plantuml.com/plantuml/img/yqqiBaajKj2rKr1oIIn9L0WkoIzALLAmKYWloYn9TK_CJGqkIIn9rV3nTtAAr0G0)
 
-# Join Lobby
+# Warm Start
+If there is already a game in progress (Data in the Data Store) when the Master starts, then the Master will attempt to continue the game.
+```plantuml
+Master -> "Data Store" : requestGameState
+"Data Store" -> Master : updateGameState
+```
+
+# Player Joins Lobby
 ```plantuml
 Player -> Master : join
 Master -> "Data Store" : writePlayer(LOBBY)
@@ -25,7 +33,7 @@ Player -> Player : showLobby
 ```
 ![Join Lobby](http://www.plantuml.com/plantuml/img/2yX9h4mjKj2rK_1DB2u1igmKil8pyxYWFA2uaajYIQ92S4b-KQeIKBQyABCarJqnDpMu9B4aLSF7tyafKfCBHH5GKm34M2k5T9ZAq88K89a2qn00jnUkj3WZlzmdFocfaWi0)
 
-# Rejoin Game as Player
+# Rejoin Game
 
 # Start Game
 ```plantuml
