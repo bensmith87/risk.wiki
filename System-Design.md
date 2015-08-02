@@ -36,14 +36,14 @@ alt All Ready
     Master -> "Data Store" : writeCard
   end
   loop each army
-    Master -> "Data Store" : writeArmies
+    Master -> "Data Store" : writeArmy
   end
   Master -> "Data Store" : writeGameState(GAME)
   "Data Store" -> Player : gameStateUpdated(GAME)
   Player -> Player : showGame
 end
 ```
-![Start Game](http://www.plantuml.com/plantuml/img/XT112eD030NGlQS8xdk1BWhIGbU5eT83V4YmmbWbaoBUtbHHwcesGuR_I492n2HAfmizaCohCwc0fmBHg8gHdikFjlWV9h7lS8ZA6mnKMwzIEXYrDGdBX9HrLoZdLQLTAtbsHoUrmSJb8NU_BkIosT1hO7_PRTZFiQlqxiTVkq8-F0C0)
+![Start Game](http://www.plantuml.com/plantuml/img/ZP3D2i8m383lUugmanvyWHs4ehBJe3XyWB069tIsj97HjpTQLhQBU0dv-RxIH5jC5E1mX0uZIzP083IfGikWh8Nhju9bl0OZySlBo3hdWN0OOS1WfB6cwpCoGiykK2tE71vCfupHqsni35FwmrOPo_PljCM9UaQcNQkworxu3IMMplitS5_GcpSIJJ5qkL1Xu-ZcpzEL_E4D)
 
 
 # Notes
