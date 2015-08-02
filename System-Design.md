@@ -10,13 +10,21 @@ the Data Store will notify the Players of changes to the game state.
 
 ![System Design](https://raw.githubusercontent.com/wiki/bensmith87/risk/risk_system_design.png)
 
-# Master
+# Join Lobby
+![Join Lobby](http://www.plantuml.com/plantuml/img/2yX9h4mjKj2rK_1DB2u1igmKil8pyxYWFA1u04I5bK9YSd9gGGbN05m7NAOu8x_S9pyfgH80)
+
+# Start Game
+![Start Game](http://www.plantuml.com/plantuml/img/2yX9h4mjKj2rK_1DB2u1igmKYb8JKogv4dDA51npSXI2m3m5c3IomkBKaj8252abbyIIH8NWaloYL2MWWlAYp99KzyJSrE2In99K59K147k1XcJabuEKSANcfG00)
+
+
+# Notes
+## Master
 On start, the Master will initialise to the state of the data in the Data Store.
 This will ease the writing of system level tests and will increase the robustness of the system.
 
-# Player
+## Player
 
-# Data Store
+## Data Store
 The following records will be stored in the Data Store:
  * Card
     * Face
