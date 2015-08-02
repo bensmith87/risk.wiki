@@ -14,7 +14,7 @@ the Data Store will notify the Players of changes to the game state.
 ![Join Lobby](http://www.plantuml.com/plantuml/img/2yX9h4mjKj2rK_1DB2u1igmKil8pyxYWFA1u04I5bK9YSd9gGGbN05m7NAOu8x_S9pyfgH80)
 
 # Start Game
-![Start Game](http://www.plantuml.com/plantuml/img/2yX9h4mjKj2rK_1DB2u1igmKYb8JKogv4dDA51npSXI2m3m5c3IomkBKaj8252abbyIIH8NWaloYL2MWWlAYp99KzyJSrE2In99K59K147k1XcJabuEKSANcfG00)
+![Start Game](http://www.plantuml.com/plantuml/img/2yX9h4mjKj2rK_1DB2u1igmKYb8JKogv4dDA51npSXI2m3m5c3IomkBKaj8252abbyIIH8NWaloYL2MWWlAYp99KzyJSrE2In99K59K147k1XfGa5fK0fGBW3a58PUINWtHpfUQb0000)
 
 
 # Notes
