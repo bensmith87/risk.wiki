@@ -7,7 +7,7 @@ Feature: Lobby
     When all players are ready to start
     Then the system is in the 'LOBBY' state
 
-  Scenario: Start the game with 2 players
+  Scenario: Start the game with more than 2 players
     Given the system is in the 'LOBBY' state
     And more than 2 players have joined the game
     When all players are ready to start
