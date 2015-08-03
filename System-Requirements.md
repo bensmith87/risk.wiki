@@ -2,19 +2,24 @@
 Feature: Lobby
 
   Scenario: Not enough players
-    Given the system is in the 'LOBBY' state
+    Given the system is waiting for players
     And less than 3 players have joined the game
-    When all players are ready to start
-    Then the system is in the 'LOBBY' state
+    When all players are ready to play
+    Then the system is waiting for players
 
   Scenario: Start the game with more than 2 players
-    Given the system is in the 'LOBBY' state
-    And more than 2 players have joined the game
-    When all players are ready to start
-    Then the system moves into the 'SHUFFLE_CARDS' state
+    Given the system is waiting for players
+    And <players> players have joined the game
+    When all players are ready to play
+    And the system moves into the 'TRADING' state
+
+    Examples:
+      | players |
+      |  3      |
+      |  6      |
 
   Scenario: Deny access to the lobby once it's full
-    Given the system is in the 'LOBBY' state
+    Given the system is waiting for players
     And 6 players have joined the game
     When another player tries to join the game
     Then the system does not let them join
@@ -24,7 +29,7 @@ Feature: Lobby
 Feature: Setup
 
   Scenario: Shuffle cards
-    When the system enters the 'SHUFFLE_CARDS' state
+    When all players are ready to play
     Then the system shuffles the 44 cards
     And the deck contains one of each of the following cards:
       | territory              | rank      |
@@ -71,13 +76,11 @@ Feature: Setup
       |  Western United States |  Infantry  | 
       |  Yakutsk               |  Calvary   | 
     And the deck contains two wild cards
-    And the system moves into the 'ALLOCATE_INFANTRY' state
 
   Scenario: Allocate infantry
     Given there are <players> players
-    When the system enters the 'ALLOCATE_INFANTRY' state
+    When all players are ready to play
     Then the system allocates <infantry> infantry to each player
-    And the system moves into the 'DISTRIBUTE_TERRITORIES' state
 
     Examples:
       | players | infantry |
@@ -87,15 +90,13 @@ Feature: Setup
       |  6      |  20      |
 
   Scenario: Distribute territories
-    When the system enters the 'DISTRIBUTE_TERRITORIES' state
+    When all players are ready to play
     Then the system randomly allocates all the territories to the players
     And the system places one infantry on each territory from the player that owns the territory
-    And the system moves into the 'SELECT_STARTING_PLAYER' state
 
   Scenario: Select starting player
-    When the system enters the 'SELECT_STARTING_PLAYER' state
+    When all players are ready to play
     Then the system selects a random player to be the current player
-    And the system moves into the 'PLACING_ARMIES' state
 ```
 
 ```gherkin
