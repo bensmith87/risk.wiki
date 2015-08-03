@@ -8,7 +8,16 @@ Players will send game plays as messages directly to the Master,
 the Master will store the game state in the Data Store and
 the Data Store will notify the Players of changes to the game state.
 
-![System Design](https://raw.githubusercontent.com/wiki/bensmith87/risk/risk_system_design.png)
+```plantuml
+[Master] as M
+[Data Store] as DS
+[Player] as P
+
+M --> DS : writeState
+DS --> P : updateState
+P --> M : command
+```
+![System Design](http://www.plantuml.com/plantuml/img/DSqn2iCm44JHVawn5_05KWGNRWK2bSB546qHiEmWhJ6-lJScAUSnyCTkRBRN1SY1tRJDmYu1UQ9HacrDRvaISbnu_WuH238CJtTvoD7Ufibe2jzVZgxxf_3FyTRW-jfgvLg0KTVYuGi0)
 
 # Start Lobby
 When the system starts cold the Master will initiate into the Lobby.
