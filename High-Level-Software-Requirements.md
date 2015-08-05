@@ -1,12 +1,4 @@
-# Master
-```gherkin
-Feature: Master
-
-  Scenario: Start Lobby
-    When the Master starts
-    Then a WRITE_GAME_STATE message is sent to DATA_STORE with STATE = LOBBY
-```
-
-# Player
-
-# Data Store
+High level software requirements are written in gherkin and stored at:
+* Master - [master/src/cucumber/resources](https://github.com/bensmith87/risk/tree/master/master/src/cucumber/resources)
+* Player - [player/src/cucumber/resources](https://github.com/bensmith87/risk/tree/master/player/src/cucumber/resources)
+* Data Store - [data_store/src/cucumber/resources](https://github.com/bensmith87/risk/tree/master/data_store/src/cucumber/resources)
