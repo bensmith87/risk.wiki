@@ -59,3 +59,11 @@ PlayerWindow o-- GamePane
 ![Player Window](http://www.plantuml.com/plantuml/img/SoWkIImgAStDuUBoJSpC2y_CIyalLx2fqTLL2CX9h4mjWeXm8NCKj86oxecvgQ45AOabgIa1HVd9gSN5-KMeglA1gdpoav8g0nBpKZ6bG0Q0PRWSKlDIW2u00000)
 
 # Data Store
+```plantuml
+DataStore +-- WriteRecordMessageProcessor
+DataStore +-- DeleteRecordMessageProcessor
+DataStore +-- RequestAllRecordsMessageProcessor
+DataStore +-- DeleteAllRecordsMessageProcessor
+```
+
+![Data Store](http://www.plantuml.com/plantuml/img/SoWkIImgAStDuU9oIIn932x9BqfLqDRLLGWloYn93KfDpYzAyKqjBavCJmqeoay6ilABq5IwfEQa4gaqABMmDBMun34d1wAyc2YZyIZdSaZDIm6w7W00)
