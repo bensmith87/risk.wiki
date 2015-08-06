@@ -49,5 +49,13 @@ IGameState <|.. FortifyingState
 ![Fortifying](http://www.plantuml.com/plantuml/img/SoWkIImgAStDuUBoT4_CJGqkIIn9LR2fqTDJSCilAibCgypCImSBSd4vfEQb05K20000)
 
 # Player
+```plantuml
+MainWindow <|-- PlayerWindow
+PlayerWindow +-- GameUpdatedProcessor
+PlayerWindow o-- LobbyPane
+PlayerWindow o-- GamePane
+```
+
+![Player Window](http://www.plantuml.com/plantuml/img/SoWkIImgAStDuUBoJSpC2y_CIyalLx2fqTLL2CX9h4mjWeXm8NCKj86oxecvgQ45AOabgIa1HVd9gSN5-KMeglA1gdpoav8g0nBpKZ6bG0Q0PRWSKlDIW2u00000)
 
 # Data Store
