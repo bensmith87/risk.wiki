@@ -17,12 +17,12 @@ IGameState <|.. FortifyingState
 
 ```plantuml
 IGameState <|.. LobbyState
-
 LobbyState +-- JoinLobbyProcessor
 LobbyState +-- ReadyProcessor
+LobbyState o-- IGameStateController
 ```
 
-![Lobby](http://www.plantuml.com/plantuml/img/SoWkIImgAStDuUBoT4_CJGqkIIn9LR2fqTDJyCbFIge4yxcu46m5RLrT1Q_yp3omK41HVd9gSN5-4RgAeDJ452HPBeVKl1IWBG00)
+![Lobby](http://www.plantuml.com/plantuml/img/SoWkIImgAStDuUBoT4_CJGqkIIn9LR2fqTDJyCbFIge4yxcu46m5RLrT1Q_yp3omK41HVd9gSN5-4RgAeDJ452HPPEbye3J2BkVyl9AY_9oSLA0YXzIy5A1J0000)
 
 ```plantuml
 IGameState <|.. TradingState
