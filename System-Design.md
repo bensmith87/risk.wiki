@@ -20,18 +20,14 @@ P --> M : command
 ![System Design](http://www.plantuml.com/plantuml/img/DSqn2iCm44JHVawn5_05KWGNRWK2bSB546qHiEmWhJ6-lJScAUSnyCTkRBRN1SY1tRJDmYu1UQ9HacrDRvaISbnu_WuH238CJtTvoD7Ufibe2jzVZgxxf_3FyTRW-jfgvLg0KTVYuGi0)
 
 # Start Lobby
-When the system starts cold the Master will initiate into the Lobby.
+When the Master starts normally, the Master will initiate into the Lobby.
 ```plantuml
 Master -> "Data Store" : writeGameState(LOBBY)
 ```
 ![Start Lobby](http://www.plantuml.com/plantuml/img/yqqiBaajKj2rKr1oIIn9L0WkoIzALLAmKYWloYn9TK_CJGqkIIn9rV3nTtAAr0G0)
 
-# Warm Start
-If there is already a game in progress (Data in the Data Store) when the Master starts, then the Master will attempt to continue the game.
-```plantuml
-Master -> "Data Store" : requestGameState
-"Data Store" -> Master : updateGameState
-```
+# Load Game
+When the Master starts with a saved game specified, the Master will load its current state from the saved game file.
 
 # Player Joins Lobby
 ```plantuml
